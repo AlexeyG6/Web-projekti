@@ -1,0 +1,1 @@
+document.querySelector("#js-error").innerHTML = "Javascript Toimii!!";
