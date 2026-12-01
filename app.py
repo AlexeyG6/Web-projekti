@@ -15,6 +15,7 @@ def etusivu():
 @app.route("/etusivu/aloita") # jotenkin saadaan Aloita nappulalla peli käyntiin? -> viedään tieto JS koodille joka tekee lisää juttuja
 def start_game():
     response = {"status": "online"}
+    
     return response
 
 
