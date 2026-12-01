@@ -128,12 +128,3 @@
 
 /*1 peliikkuna osuus loppu*/
 
-/*YouDied osuus */
-.YouDied{
-    display: none;
-    justify-self: center;
-    justify-content: center;
-    background-color: rgba(0, 0, 0, 0.909);
-    margin-top: 70px;
-}
-/*YouDied osuus loppu*/
