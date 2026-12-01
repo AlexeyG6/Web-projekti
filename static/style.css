@@ -99,7 +99,7 @@
 }
 .gameButtonBox1{
     display: flex;
-    margin-top: 10%;
+    margin-top: 20%;
     justify-content: center;
     gap: 20%;
 }
@@ -108,12 +108,15 @@
     text-align: center;
     width: 150px;
     border:10px;
-    padding: 30px;
+    padding: 70px;
     border-radius: 6px;
     font-size: 1.3rem;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     text-decoration: none;
     color: black;
+}
+.gameButton:hover{
+    background-color: rgb(155, 228, 191);
 }
 
 
