@@ -1,11 +1,9 @@
 from flask import Flask, request, send_from_directory, Response
 import json
 
-# http://localhost:3000/etusivu/
-#  - etusivu
-# http://localhost:3000/static/style.css/ etc
 
-# http://localhost:3000/static/game.html    
+# http://localhost:3000/etusivu/ - etusivu
+# http://localhost:3000/static/style.css/ etc
 
 app = Flask(__name__)
 
@@ -14,9 +12,11 @@ app = Flask(__name__)
 def etusivu():
     return send_from_directory("static", "menu.html")
 
-@app.route("/etusivu/aloita") # jotenkin saadaan Aloita nappulalla peli käyntiin? -> viedään tieto JS koodille joka tekee lisää juttuja
+@app.route("/etusivu/game1.html") # jotenkin saadaan Aloita nappulalla peli käyntiin? -> viedään tieto JS koodille joka tekee lisää juttuja
 def start_game():
-    response = {"status": "online"}
+    inventaario = [] # luodaan pelin aloituksessa inventaario jonne kerätään myöhemmin tavaraa.
+    response = {"status"     : "online",
+                "inventaario": inventaario}
     return response
 
 
@@ -24,11 +24,13 @@ def start_game():
 def serve_static(filename):
     return send_from_directory('static', filename)
 
+@app.route("/hello") # ihan vaan testailua varten.
+def hello_world():
+    return "Hello, World!"
 
-@app.route('/etusivu/')
+@app.route('/static/lopetus')
 def tervehtija():
     return "Moi!"
-
 
 @app.errorhandler(404)
 def page_not_found(error_code):
