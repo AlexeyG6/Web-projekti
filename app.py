@@ -1,9 +1,11 @@
 from flask import Flask, request, send_from_directory, Response
 import json
 
-
-# http://localhost:3000/etusivu/ - etusivu
+# http://localhost:3000/etusivu/
+#  - etusivu
 # http://localhost:3000/static/style.css/ etc
+
+# http://localhost:3000/static/game.html    
 
 app = Flask(__name__)
 
@@ -23,9 +25,9 @@ def serve_static(filename):
     return send_from_directory('static', filename)
 
 
-@app.route("/hello") # ihan vaan testailua varten.
-def hello_world():
-    return "Hello, World!"
+@app.route('/etusivu/')
+def tervehtija():
+    return "Moi!"
 
 
 @app.errorhandler(404)
