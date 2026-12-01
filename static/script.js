@@ -6,22 +6,27 @@ async function foo(){
     
     }
 
-const button = document.getElementById('gameButton1');
-button.addEventListener('click', function() {
-    document.querySelector('.game_text').textContent = 'Sinut tyrmättiin ja elämäsi on ohi';
-    let linkki = document.createElement('a');
-    linkki.setAttribute('href', '/static/lopetus.html');
-    linkki.setAttribute('class', 'JatkaLoppuunButton');
+function lopeta(syy, boxSelector) {
+    document.querySelector('.game_text').textContent = syy;
+    const box = document.querySelector(boxSelector);
+    box.innerHTML = '';
+    const linkki = document.createElement('a');
+    linkki.href = '/static/lopetus.html?syy=' + encodeURIComponent(syy);
+    linkki.className = 'JatkaLoppuunButton';
     linkki.textContent = 'Jatka';
-    document.querySelector('.lopetusButtonBox').appendChild(linkki);
-})  
+    box.appendChild(linkki);
+}
 
-const lopetus = document.getElementById('game2Button1'); 
-lopetus.addEventListener('click', function() {
-    document.querySelector('.game_text').textContent = 'Juoksit mereen ja hukuit.'; /* toistaiseksi muuttaa myös yllä olevan tekstin, mutta halutaanko että kaikilla lopetuksilla on ns yhteinen "hävisit pelin" ikkuna?*/
-    let linkki = document.createElement('a');
-    linkki.setAttribute('href', '/static/lopetus.html');
-    linkki.setAttribute('class', 'JatkaLoppuunButton');
-    linkki.textContent = 'Jatka';
-    document.querySelector('.lopetusButtonBox2').appendChild(linkki);
-})  
+const button = document.getElementById('gameButton1');
+if (button) {
+    button.addEventListener('click', function () {
+    lopeta('Sinut tyrmättiin ja elämäsi on ohi', '.lopetusButtonBox');
+    });
+}
+
+const lopetus = document.getElementById('game2Button1');
+if (lopetus) {
+    lopetus.addEventListener('click', function () {
+    lopeta('Juoksit mereen ja hukuit.', '.lopetusButtonBox2');
+    });
+}
