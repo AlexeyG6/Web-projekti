@@ -97,6 +97,24 @@
     justify-content: bottom;
     padding: 20px;
 }
+.gameButtonBox1{
+    display: flex;
+    margin-top: 10%;
+    justify-content: center;
+    gap: 20%;
+}
+.gameButton{
+    background-color: rgb(132, 197, 164);
+    text-align: center;
+    width: 150px;
+    border:10px;
+    padding: 30px;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    color: black;
+}
 
 
 /*1 peliikkuna osuus loppu*/
