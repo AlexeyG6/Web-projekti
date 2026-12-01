@@ -1,4 +1,4 @@
-/* Alexeyin menu osuus */
+/*menu osuus */
 .menu{
     background-color: rgb(243, 233, 207);
 }
@@ -72,4 +72,17 @@
 .menuOhjeetButton:hover{
     background-color: rgb(174, 176, 149);
 }
-/* Alexeyin menu osuus loppu*/
+/*menu osuus loppu*/
+
+/*1 peliikkuna osuus*/
+.peli{
+    background-color: rgb(207, 243, 233);
+}
+.peli_h1{
+    justify-self: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+#js-error{
+    justify-self: center;
+    font-size: 2rem;
+}
