@@ -46,6 +46,8 @@
 }
 .menuOhjeet{
     margin-top: 40px;
+    justify-content: center;
+    display: flex;
 }
 .menuOhjeetTeksti{
     justify-self: center;
