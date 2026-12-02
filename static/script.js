@@ -32,8 +32,7 @@ function kysymys(kysymys, boxSelector) {
     box.appendChild(ei);
 }
 function removekysymys(buttonNimi){
-    button = document.querySelector(buttonNimi)
-    button.remove();
+    document.querySelector(buttonNimi).remove();
 }
 
 const button = document.getElementById('gameButton1');
