@@ -23,9 +23,10 @@ def lisaa_listaan():
     response = {"inventaario": inventaario} #luodaan response sanakirja joka muuntuu automaattisesti JSONiksi. Palautus JS koodille.
     return response
 
-@app.route('/static/lopetus')
-def tervehtija():
-    return "Moi!"
+@app.route('/tyhennna_lista')
+def tyhjenna():
+    inventaario.clear()
+    
 
 @app.errorhandler(404)
 def page_not_found(error_code):
