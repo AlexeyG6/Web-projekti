@@ -74,8 +74,8 @@ if (Myyjä) {
             const data = await response.json();
             console.log(data.inventaario);
             console.log("testi");
+            });
+        }
     });
-}
-});
 }
 
