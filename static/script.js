@@ -57,15 +57,16 @@ const Myyjä = document.getElementById('game2Button2');
 if (Myyjä) {
     Myyjä.addEventListener('click', function () {
         kysymys('Vastaasi tulee kauppias joka yrittää myydä sinulle lapiotaan. Ostatko lapion?', '.MyyjäKysymys');
+        const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
+        if (kyllaButton) {
+            kyllaButton.addEventListener('click', async function () {
+            const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
+            const data = await response.json();
+            console.log(data.inventaario);
+            console.log("testi");
+    });
+}
 });
 }
 
-const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
-if (kyllaButton) {
-    kyllaButton.addEventListener('click', async function () {
-        const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
-        const data = await response.json();
-        console.log(data.inventaario);
-        console.log("testi");
-    });
-}
+
