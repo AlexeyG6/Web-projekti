@@ -103,11 +103,41 @@
     justify-content: center;
     gap: 20%;
 }
+.gameButtonBox1 #gameButton1 {
+    background-image: url("kuvat/game1/Hakkaa.png");
+    background-size: cover;
+    background-position: center;
+}
+.gameButtonBox1 #gameButton2 {
+    background-image: url("kuvat/game1/Juoma.png");
+    background-size: cover;
+    background-position: center;
+}
+.gameButtonBox1 #gameButton3 {
+    background-image: url("kuvat/game1/KäveletUlos.png");
+    background-size: cover;
+    background-position: center;
+}
 .gameButtonBox2{
     display: flex;
     margin-top: 15%;
     justify-content: center;
     gap: 20%;
+}
+.gameButtonBox2 #gameButton1 {
+    background-image: url("kuvat/game2/JuokseMereen.png");
+    background-size: cover;
+    background-position: center;
+}
+.gameButtonBox2 #gameButton2 {
+    background-image: url("kuvat/game2/Itä.png");
+    background-size: cover;
+    background-position: center;
+}
+.gameButtonBox2 #gameButton3 {
+    background-image: url("kuvat/game2/Länsi.png");
+    background-size: cover;
+    background-position: center;
 }
 .gameButton{
     background-color: rgb(132, 197, 164);
