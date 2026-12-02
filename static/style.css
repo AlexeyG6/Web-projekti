@@ -109,6 +109,18 @@
     justify-content: center;
     gap: 20%;
 }
+.gameButtonBox3{
+    display: flex;
+    margin-top: 15%;
+    justify-content: center;
+    gap: 20%;
+}
+.gameButtonBox4{
+    display: flex;
+    margin-top: 15%;
+    justify-content: center;
+    gap: 20%;
+}
 .gameButton{
     background-color: rgb(132, 197, 164);
     text-align: center;

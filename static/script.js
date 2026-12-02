@@ -7,6 +7,8 @@ async function foo(){
     }
 
 function lopeta(syy, boxSelector) {
+    const response = fetch('http://localhost:5000/tyhjenna_lista');
+
     document.querySelector('.game_text').textContent = syy;
     const box = document.querySelector(boxSelector);
     box.innerHTML = '';
@@ -35,14 +37,9 @@ function removekysymys(buttonNimi){
     document.querySelector(buttonNimi).remove();
 }
 
-const aloitus = document.getElementById("havisit1");
-if (aloitus) { button.addEventListener("click", async function () {
-    await fetch ("http://localhost:5000/tyhjenna_lista")
-    console.log(inventaario);
-    console.log("testi");
-})
 
-}
+
+
 const button = document.getElementById('gameButton1');
 if (button) {
     button.addEventListener('click', function () {
@@ -64,20 +61,19 @@ if (lopetus2) {
     });
 }
 
-function disableClass(cls){
+function disableClass(cls){ /* kaikki buttonit classin sisäl poistetaan */
     let napit = document.querySelectorAll(cls);
     napit.forEach(function(np){
-        np.style.pointerEvents = "none";
-        np.style.opacity = "0.5";
+        np.remove();
     });
 }
 
 const Lapio = document.getElementById('gameButton2');
 if (Lapio) {
     Lapio.addEventListener('click', function () {
-        disableClass('#gameButtonBox1');
+        disableClass('.gameButtonBox1');
         kysymys('Baarin pitäjä tarjoaa sinulle lapion, otatko sen mukaasi?', '.LapioKysymys');
-        const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
+        const kyllaButton = document.querySelector('.kyllaButton'); 
         if (kyllaButton) {
             kyllaButton.addEventListener('click', async function () {
             const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
@@ -85,25 +81,34 @@ if (Lapio) {
             console.log(data.inventaario);
             console.log("testi");
             document.querySelector('.game_text').textContent = 'Sait hienon lapion';
+            
             removekysymys('.kyllaButton');
             removekysymys('.eiButton');
-            });
-        }
+            setTimeout(function () {
+            location.href='/static/game2.html';
+            }, 3000);}
+            )};
+        });
         const eiButton = document.querySelector('.eiButton');
+
         if (eiButton) {
             eiButton.addEventListener('click', async function () {
             document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
+            
             removekysymys('.kyllaButton');
             removekysymys('.eiButton');
-            });
-        }
-    });
-}
+            setTimeout(function () {
+            location.href='/static/game2.html';
+            }, 3000);
+            }
+        )};
+};
 
 
 const Myyjä = document.getElementById('game2Button2');
 if (Myyjä) {
     Myyjä.addEventListener('click', function () {
+        disableClass('.gameButtonBox2');
         kysymys('Vastaasi tulee kauppias joka yrittää myydä sinulle lapiotaan. Ostatko lapion?', '.MyyjäKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
         if (kyllaButton) {
@@ -113,8 +118,12 @@ if (Myyjä) {
             console.log(data.inventaario);
             console.log("testi");
             document.querySelector('.game_text').textContent = 'Sait hienon lapion';
+
             removekysymys('.kyllaButton');
             removekysymys('.eiButton');
+            setTimeout(function () {
+            location.href='/static/game2.html';
+            }, 3000);
             });
         }
         const eiButton = document.querySelector('.eiButton');
@@ -122,9 +131,21 @@ if (Myyjä) {
             eiButton.addEventListener('click', async function () {
             document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
             });
+
+            removekysymys('.kyllaButton');
+            removekysymys('.eiButton');
+            setTimeout(function () {
+            location.href='/static/game2.html';
+            }, 3000);
         }
     });
 }
-
+const kuoppa = document.getElementById('game3button3');
+if(kuoppa){
+    kuoppa.addEventListener('click', function(){
+        disableClass('gameButtonBox3');
+        kysymys('')
+    });
+}
 
 

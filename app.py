@@ -26,7 +26,8 @@ def lisaa_listaan():
 @app.route('/tyhjenna_lista')
 def tyhjenna():
     inventaario.clear()
-    
+    response = {"inventaario": inventaario}
+    return response
 
 @app.errorhandler(404)
 def page_not_found(error_code):
