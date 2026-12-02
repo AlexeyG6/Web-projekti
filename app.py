@@ -12,6 +12,7 @@ inventaario = [] #luodaan invenaario
 @app.route("/invreturn")
 def invreturn():
     return inventaario
+    
 
 @app.route("/etusivu/") #etusivu
 def etusivu():

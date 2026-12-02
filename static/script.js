@@ -61,13 +61,13 @@ if (lopetus2) {
     });
 }
 
-const lopetus3 = document.getElementById('game4Button1');
+const lopetus3 = document.getElementById('game3Button2');
 if (lopetus3) {
     lopetus3.addEventListener('click', function () {
     lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
     });
 }
-const lopetus4 = document.getElementById('game4Button2');
+const lopetus4 = document.getElementById('game3Button2');
 if (lopetus3) {
     lopetus3.addEventListener('click', function () {
     lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
@@ -90,16 +90,16 @@ if (Lapio) {
         const kyllaButton = document.querySelector('.kyllaButton'); 
         if (kyllaButton) {
             kyllaButton.addEventListener('click', async function () {
-            const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
-            const data = await response.json(); 
-          console.log(data.inventaario);
-            console.log("testi");
-            document.querySelector('.game_text').textContent = 'Sait hienon lapion';
-            
-            removekysymys('.kyllaButton');
-            removekysymys('.eiButton');
-            setTimeout(function () {
-            location.href='/static/game2.html';
+                const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
+                const data = await response.json(); 
+                console.log(data.inventaario);
+                console.log("testi");
+                document.querySelector('.game_text').textContent = 'Sait hienon lapion';
+                
+                removekysymys('.kyllaButton');
+                removekysymys('.eiButton');
+                setTimeout(function () {
+                location.href='/static/game2.html';
             }, 3000);}
             )};
         });
@@ -116,56 +116,71 @@ if (Lapio) {
             }, 3000);
             });
         };  
-};const Myyjä = document.getElementById('game2Button2');
+};
+const Myyjä = document.getElementById('game2Button2');
 if (Myyjä) {
     Myyjä.addEventListener('click', function () {
         disableClass('.gameButtonBox2');
         kysymys('Vastaasi tulee kauppias joka yrittää myydä sinulle lapiotaan. Ostatko lapion?', '.MyyjäKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
-        if (kyllaButton) {
+        if(kyllaButton){
             kyllaButton.addEventListener('click', async function () {
-            const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
-            const data = await response.json();
-            console.log(data.inventaario);
-            console.log("testi");
-            document.querySelector('.game_text').textContent = 'Sait hienon lapion';
-
-            removekysymys('.kyllaButton');
-            removekysymys('.eiButton');
-            setTimeout(function () {
-            location.href='/static/game2.html';
-            }, 3000);
-            
-            
-            });
+                const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
+                const data = await response.json(); 
+                console.log(data.inventaario);
+                console.log("testi");
+                document.querySelector('.game_text').textContent = 'Sait hienon lapion';
+                
+                removekysymys('.kyllaButton');
+                removekysymys('.eiButton');
+                
+                const inv = await fetch('http://localhost:5000/invreturn');
+                const dt = await inv.json();
+                console.log(dt);
+                if(dt.length>=2){
+                    document.querySelector('.game_text').textContent='Kaadut kahden lapion painosta, ja lyöt pääsi kiveen'
+                    setTimeout(function () {
+                        location.href ='/static/lopetus.html';
+                    }, 3000);
+                }
+                else{
+                    setTimeout(function () {
+                        location.href='/static/game3.html';
+                    }, 3000);
+                }
+                
+        });
         }
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
             eiButton.addEventListener('click', async function () {
             document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
-            });
-
+            
             removekysymys('.kyllaButton');
             removekysymys('.eiButton');
             setTimeout(function () {
-            location.href='/static/game2.html';
+            location.href='/static/game3.html';
             }, 3000);
-        }
+            });
+        };  
     });
 }
 const kuoppa = document.getElementById('game3button3');
 if(kuoppa){
     const inv = fetch('http://localhost:5000/invreturn');
     const dt = inv.json();
-    if(dt.length>=2){
-        kuoppa.addEventListener('click', function(){
-            disableClass('gameButtonBox3');
-            kysymys('')
-        }); 
+    if(dt.length=1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
+        document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
+        setTimeout(function () {
+        location.href='/static/game4.html';
+        }, 3000); 
     }
     else{
-     document.querySelector('.game_text').textContent = 'Alat kaivamaan maata käsilläsi tuloksetta'
-     setTimeout(function() {
-      );  location.href= '/static/game2.html';
+        document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta';
+        setTimeout(function (){
+            location.href='/static/game4.html'
+        },3000);
     }
-} 
+}   
+
+
