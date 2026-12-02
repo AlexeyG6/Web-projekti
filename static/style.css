@@ -130,7 +130,7 @@
     gap: 30px;
     margin-top: 8%;
 }
-.lapioButton{
+.kyllaButton{
     background-color: rgb(139, 149, 152);
     text-align: center;
     width: 80px;
@@ -142,10 +142,35 @@
     text-decoration: none;
     color: black;
 }
-.lapioButton:hover{
-    background-color: rgb(168, 180, 183);
+.kyllaButton:hover{
+    background-color: rgb(123, 255, 103);
+}
+.eiButton{
+    background-color: rgb(139, 149, 152);
+    text-align: center;
+    width: 80px;
+    border:10px;
+    padding: 20px;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    color: black;
+}
+.eiButton:hover{
+    background-color: rgb(255, 119, 119);
 }
 /*1 peliikkuna osuus loppu*/
+
+/*2 peliikkuna osuus*/
+.MyyjäKysymys{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 8%;
+}
+
+/*2 peliikkuna osuus loppu*/
 
 /*lopetusikkuna osuus*/
 .lopetus{
