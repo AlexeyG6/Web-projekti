@@ -2,21 +2,20 @@ from flask import Flask, request, send_from_directory, Response
 import json
 
 
-# http://localhost:3000/etusivu/ - etusivu
+# http://localhost:5000/etusivu/ - etusivu
 # http://localhost:3000/static/style.css/ etc
 
 app = Flask(__name__)
 
-
+inventaario = [] #luodaan invenaario
 @app.route("/etusivu/") #etusivu
 def etusivu():
     return send_from_directory("static", "menu.html")
 
 @app.route("/etusivu/game1.html") # jotenkin saadaan Aloita nappulalla peli käyntiin? -> viedään tieto JS koodille joka tekee lisää juttuja
 def start_game():
-    inventaario = [] # luodaan pelin aloituksessa inventaario jonne kerätään myöhemmin tavaraa.
-    response = {"status"     : "online",
-                "inventaario": inventaario}
+     # luodaan pelin aloituksessa inventaario jonne kerätään myöhemmin tavaraa.
+    response = {"status"     : "online"}
     return response
 
 
@@ -24,9 +23,11 @@ def start_game():
 def serve_static(filename):
     return send_from_directory('static', filename)
 
-@app.route("/hello") # ihan vaan testailua varten.
-def hello_world():
-    return "Hello, World!"
+@app.route("/lisaa_listaan/lapio") # inventaarioon lisätään tavaraa. (kesken)
+def lisaa_listaan():
+    inventaario.append("lapio") # lisätään jo luotuun invenaarioon lapio
+    response = {"inventaario": inventaario} #luodaan response sanakirja joka muuntuu automaattisesti JSONiksi. Palautus JS koodille.
+    return response
 
 @app.route('/static/lopetus')
 def tervehtija():
@@ -44,4 +45,4 @@ def page_not_found(error_code):
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=3000, use_reloader=True)
+    app.run(host='127.0.0.1', port=5000, use_reloader=True)

@@ -66,5 +66,6 @@ if (kyllaButton) {
         const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
         const data = await response.json();
         console.log(data.inventaario);
+        console.log("testi");
     });
 }
