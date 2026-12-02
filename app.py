@@ -23,7 +23,7 @@ def lisaa_listaan():
     response = {"inventaario": inventaario} #luodaan response sanakirja joka muuntuu automaattisesti JSONiksi. Palautus JS koodille.
     return response
 
-@app.route('/tyhenna_lista')
+@app.route('/tyhjenna_lista')
 def tyhjenna():
     inventaario.clear()
     
