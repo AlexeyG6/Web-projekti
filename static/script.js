@@ -57,8 +57,11 @@ if (Lapio) {
             const data = await response.json();
             console.log(data.inventaario);
             console.log("testi");
-});
+            });
+        }
+    });
 }
+
 
 const Myyjä = document.getElementById('game2Button2');
 if (Myyjä) {
@@ -75,5 +78,4 @@ if (Myyjä) {
 }
 });
 }
-
 
