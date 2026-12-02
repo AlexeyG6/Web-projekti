@@ -57,6 +57,7 @@ if (Lapio) {
             const data = await response.json();
             console.log(data.inventaario);
             console.log("testi");
+            document.querySelector('.game_text').textContent = 'sait hienon lapion';
             });
         }
     });
@@ -74,6 +75,7 @@ if (Myyjä) {
             const data = await response.json();
             console.log(data.inventaario);
             console.log("testi");
+            document.querySelector('.game_text').textContent = 'sait hienon lapion';
             });
         }
     });
