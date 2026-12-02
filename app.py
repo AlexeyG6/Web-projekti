@@ -12,12 +12,6 @@ inventaario = [] #luodaan invenaario
 def etusivu():
     return send_from_directory("static", "menu.html")
 
-@app.route("/etusivu/game1.html") # jotenkin saadaan Aloita nappulalla peli käyntiin? -> viedään tieto JS koodille joka tekee lisää juttuja
-def start_game():
-     # luodaan pelin aloituksessa inventaario jonne kerätään myöhemmin tavaraa.
-    response = {"status"     : "online"}
-    return response
-
 
 @app.route("/static/<path:filename>") # voidaan kulkea static kansiota pitkin, hakea esimerkiksi Javascript tiedosto kun tämä luodaan.
 def serve_static(filename):
