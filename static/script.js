@@ -31,6 +31,10 @@ function kysymys(kysymys, boxSelector) {
     ei.className = 'eiButton';
     box.appendChild(ei);
 }
+function removekysymys(buttonNimi){
+    button = document.querySelector(buttonNimi)
+    button.remove();
+}
 
 const button = document.getElementById('gameButton1');
 if (button) {
@@ -49,21 +53,25 @@ if (lopetus) {
 const Lapio = document.getElementById('gameButton2');
 if (Lapio) {
     Lapio.addEventListener('click', function () {
-        kysymys('Baarin vieressä on lapio, otatko sen mukaasi?', '.LapioKysymys');
+        kysymys('Baarin pitäjä tarjoaa sinulle lapion, otatko sen mukaasi?', '.LapioKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
         if (kyllaButton) {
             kyllaButton.addEventListener('click', async function () {
             const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
-            const data = await response.json();
+            const data = await response.json(); 
             console.log(data.inventaario);
             console.log("testi");
             document.querySelector('.game_text').textContent = 'Sait hienon lapion';
+            removekysymys('.kyllaButton');
+            removekysymys('.eiButton');
             });
         }
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
             eiButton.addEventListener('click', async function () {
             document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
+            removekysymys('.kyllaButton');
+            removekysymys('.eiButton');
             });
         }
     });
@@ -82,6 +90,8 @@ if (Myyjä) {
             console.log(data.inventaario);
             console.log("testi");
             document.querySelector('.game_text').textContent = 'Sait hienon lapion';
+            removekysymys('.kyllaButton');
+            removekysymys('.eiButton');
             });
         }
         const eiButton = document.querySelector('.eiButton');
