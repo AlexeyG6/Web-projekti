@@ -8,6 +8,11 @@ import json
 app = Flask(__name__)
 
 inventaario = [] #luodaan invenaario
+
+@app.route("/invreturn")
+def invreturn():
+    return inventaario
+
 @app.route("/etusivu/") #etusivu
 def etusivu():
     return send_from_directory("static", "menu.html")

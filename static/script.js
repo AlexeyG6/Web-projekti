@@ -61,6 +61,20 @@ if (lopetus2) {
     });
 }
 
+const lopetus3 = document.getElementById('game4Button1');
+if (lopetus3) {
+    lopetus3.addEventListener('click', function () {
+    lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
+    });
+}
+const lopetus4 = document.getElementById('game4Button2');
+if (lopetus3) {
+    lopetus3.addEventListener('click', function () {
+    lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
+    });
+}
+
+
 function disableClass(cls){ /* kaikki buttonit classin sisäl poistetaan */
     let napit = document.querySelectorAll(cls);
     napit.forEach(function(np){
@@ -78,7 +92,7 @@ if (Lapio) {
             kyllaButton.addEventListener('click', async function () {
             const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
             const data = await response.json(); 
-            console.log(data.inventaario);
+          console.log(data.inventaario);
             console.log("testi");
             document.querySelector('.game_text').textContent = 'Sait hienon lapion';
             
@@ -100,12 +114,9 @@ if (Lapio) {
             setTimeout(function () {
             location.href='/static/game2.html';
             }, 3000);
-            }
-        )};
-};
-
-
-const Myyjä = document.getElementById('game2Button2');
+            });
+        };  
+};const Myyjä = document.getElementById('game2Button2');
 if (Myyjä) {
     Myyjä.addEventListener('click', function () {
         disableClass('.gameButtonBox2');
@@ -124,6 +135,8 @@ if (Myyjä) {
             setTimeout(function () {
             location.href='/static/game2.html';
             }, 3000);
+            
+            
             });
         }
         const eiButton = document.querySelector('.eiButton');
@@ -142,10 +155,17 @@ if (Myyjä) {
 }
 const kuoppa = document.getElementById('game3button3');
 if(kuoppa){
-    kuoppa.addEventListener('click', function(){
-        disableClass('gameButtonBox3');
-        kysymys('')
-    });
-}
-
-
+    const inv = fetch('http://localhost:5000/invreturn');
+    const dt = inv.json();
+    if(dt.length>=2){
+        kuoppa.addEventListener('click', function(){
+            disableClass('gameButtonBox3');
+            kysymys('')
+        }); 
+    }
+    else{
+     document.querySelector('.game_text').textContent = 'Alat kaivamaan maata käsilläsi tuloksetta'
+     setTimeout(function() {
+      );  location.href= '/static/game2.html';
+    }
+} 
