@@ -35,6 +35,14 @@ function removekysymys(buttonNimi){
     document.querySelector(buttonNimi).remove();
 }
 
+const aloitus = document.getElementById("havisit1");
+if (aloitus) { button.addEventListener("click", async function () {
+    await fetch ("http://localhost:5000/tyhjenna_lista")
+    console.log(inventaario);
+    console.log("testi");
+})
+
+}
 const button = document.getElementById('gameButton1');
 if (button) {
     button.addEventListener('click', function () {
@@ -49,9 +57,25 @@ if (lopetus) {
     });
 }
 
+const lopetus2 = document.getElementById('game3Button1');
+if (lopetus2) {
+    lopetus2.addEventListener('click', function () {
+    lopeta('Kävellessäsi ovesta sisään, päällesi hyökkää viisi aseistautunutta kissaa!', '.lopetusButtonBox2');
+    });
+}
+
+function disableClass(cls){
+    let napit = document.querySelectorAll(cls);
+    napit.forEach(function(np){
+        np.style.pointerEvents = "none";
+        np.style.opacity = "0.5";
+    });
+}
+
 const Lapio = document.getElementById('gameButton2');
 if (Lapio) {
     Lapio.addEventListener('click', function () {
+        disableClass('#gameButtonBox1');
         kysymys('Baarin pitäjä tarjoaa sinulle lapion, otatko sen mukaasi?', '.LapioKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
         if (kyllaButton) {
