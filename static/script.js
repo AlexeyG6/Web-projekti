@@ -63,10 +63,6 @@ if (Lapio) {
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
             eiButton.addEventListener('click', async function () {
-            const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
-            const data = await response.json();
-            console.log(data.inventaario);
-            console.log("testi");
             document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
             });
         }
@@ -91,10 +87,6 @@ if (Myyjä) {
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
             eiButton.addEventListener('click', async function () {
-            const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
-            const data = await response.json();
-            console.log(data.inventaario);
-            console.log("testi");
             document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
             });
         }
