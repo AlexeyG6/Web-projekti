@@ -17,6 +17,21 @@ function lopeta(syy, boxSelector) {
     box.appendChild(linkki);
 }
 
+function kysymys(kysymys, boxSelector) {
+    document.querySelector('.game_text').textContent = kysymys;
+    box = document.querySelector(boxSelector);
+    const kylla = document.createElement('a');
+    kylla.textContent = 'kylla';
+    kylla.href = '#';
+    kylla.className = 'lapioButton';
+    box.appendChild(kylla);
+    const ei = document.createElement('a');
+    ei.textContent = 'ei';
+    ei.href = '#';
+    ei.className = 'lapioButton';
+    box.appendChild(ei);
+}
+
 const button = document.getElementById('gameButton1');
 if (button) {
     button.addEventListener('click', function () {
@@ -29,4 +44,11 @@ if (lopetus) {
     lopetus.addEventListener('click', function () {
     lopeta('Juoksit mereen ja hukuit.', '.lopetusButtonBox2');
     });
+}
+
+const Lapio = document.getElementById('gameButton2');
+if (Lapio) {
+    Lapio.addEventListener('click', function () {
+        kysymys('Baarin vieressä on lapio, otatko sen mukaasi?', '.LapioKysymys');
+});
 }

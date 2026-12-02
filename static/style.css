@@ -124,8 +124,27 @@
 .gameButton:hover{
     background-color: rgb(155, 228, 191);
 }
-
-
+.LapioKysymys{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 8%;
+}
+.lapioButton{
+    background-color: rgb(139, 149, 152);
+    text-align: center;
+    width: 80px;
+    border:10px;
+    padding: 20px;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    color: black;
+}
+.lapioButton:hover{
+    background-color: rgb(168, 180, 183);
+}
 /*1 peliikkuna osuus loppu*/
 
 /*lopetusikkuna osuus*/
@@ -162,7 +181,7 @@
 .JatkaLoppuunButton {
     display: flex;
     justify-self: center;
-    margin-top: 22%;
+    margin-top: 15%;
     justify-content: center;
     padding: 30px;
     background-color: rgb(145, 215, 214);
