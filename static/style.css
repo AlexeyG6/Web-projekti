@@ -124,7 +124,6 @@
     justify-content: center;
     gap: 20%;
 }
-<<<<<<< HEAD
 .gameButtonBox2 #gameButton1 {
     background-image: url("kuvat/game2/JuokseMereen.png");
     background-size: cover;
@@ -139,7 +138,7 @@
     background-image: url("kuvat/game2/Länsi.png");
     background-size: cover;
     background-position: center;
-=======
+}
 .gameButtonBox3{
     display: flex;
     margin-top: 15%;
@@ -151,7 +150,6 @@
     margin-top: 15%;
     justify-content: center;
     gap: 20%;
->>>>>>> c4b77afd57353fd76fbefae0119e632db673f2e9
 }
 .gameButton{
     background-color: rgb(132, 197, 164);
