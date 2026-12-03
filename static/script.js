@@ -100,22 +100,22 @@ if (Lapio) {
                 removekysymys('.eiButton');
                 setTimeout(function () {
                 location.href='/static/game2.html';
-            }, 3000);}
+                }, 3000);}
             )};
-        });
         const eiButton = document.querySelector('.eiButton');
-
         if (eiButton) {
             eiButton.addEventListener('click', async function () {
-            document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
-            
-            removekysymys('.kyllaButton');
-            removekysymys('.eiButton');
-            setTimeout(function () {
-            location.href='/static/game2.html';
-            }, 3000);
+                document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
+                
+                removekysymys('.kyllaButton');
+                removekysymys('.eiButton');
+                setTimeout(function () {
+                location.href='/static/game2.html';
+                }, 3000);
             });
-        };  
+        };
+    });
+    
 };
 const Myyjä = document.getElementById('game2Button2');
 if (Myyjä) {
