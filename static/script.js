@@ -168,7 +168,6 @@ if (Myyjä) {
 }
 const kuoppa = document.getElementById('game3Button3');
 if(kuoppa){
-<<<<<<< HEAD
     const inv = fetch('http://localhost:5000/invreturn');
     const dt = inv.json();
     if(dt.length=1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
@@ -215,25 +214,3 @@ if (Kalapussi) {
             });
         };  
 };
-=======
-    kuoppa.addEventListener('click', async function(){
-        disableClass('.gameButtonBox3');
-        const inv = await fetch('http://localhost:5000/invreturn');
-        const dt = await inv.json();
-        console.log(dt);
-        if(dt.length===1){ /** Tarkistetaan löytyykö lapio */
-            document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
-            setTimeout(function () {
-            location.href='/static/game4.html';
-            }, 3000); 
-        }
-        else{
-            document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta. Nälkäiset kissat tulevat talosta ulos, ja syövät sinut';
-            setTimeout(function (){
-                fetch('http://localhost:500/tyhjenna_lista');
-                location.href='/static/lopetus.html';
-            },5000);
-        }
-    });
-}
->>>>>>> 175fe8da2e9661c4887dc3099e7e34331cfa7c57
