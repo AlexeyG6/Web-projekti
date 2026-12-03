@@ -139,11 +139,13 @@ if (Myyjä) {
                 console.log(dt);
                 if(dt.length>=2){
                     document.querySelector('.game_text').textContent='Kaadut kahden lapion painosta, ja lyöt pääsi kiveen'
+                    const r = fetch('http://localhost:5000/tyhjenna_lista');
                     setTimeout(function () {
                         location.href ='/static/lopetus.html';
                     }, 3000);
                 }
                 else{
+                    document.querySelector('.game_text').textContent='Lähdet kohti länttä';
                     setTimeout(function () {
                         location.href='/static/game3.html';
                     }, 3000);

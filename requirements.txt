@@ -2,3 +2,4 @@ Flask
 gunicorn
 requests
 CORS
+flask_cors
