@@ -1,11 +1,12 @@
 from flask import Flask, request, send_from_directory, Response
 import json
-
+from flask_cors import CORS
 
 # http://localhost:5000/etusivu/ - etusivu
 # http://localhost:3000/static/style.css/ etc
 
 app = Flask(__name__)
+CORS(app)
 
 inventaario = [] #luodaan invenaario
 
