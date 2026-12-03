@@ -184,3 +184,34 @@ if(kuoppa){
         },3000);
     }
 }   
+
+const Kalapussi = document.getElementById('game_text');
+if (Kalapussi) {
+    Kalapussi.addEventListener('click', function () {
+        kysymys('Aseistuneet kissat hyökkäävät, annatko niille pussin kuivattua kalaa?', '.KalapussiKysymys');
+        const kyllaButton = document.querySelector('.kyllaButton'); 
+        if (kyllaButton) {
+            kyllaButton.addEventListener('click', async function () {
+                document.querySelector('.game_text').textContent = 'Kissat ovat tyytyväisiä ja antavat sinun olla';
+                
+                removekysymys('.kyllaButton');
+                removekysymys('.eiButton');
+                setTimeout(function () {
+                location.href='/static/voitto.html';
+            }, 3000);}
+            )};
+        });
+        const eiButton = document.querySelector('.eiButton');
+
+        if (eiButton) {
+            eiButton.addEventListener('click', async function () {
+            document.querySelector('.game_text').textContent = 'Söit kalat itse, nälkäiset kissat syövät sinut';
+            
+            removekysymys('.kyllaButton');
+            removekysymys('.eiButton');
+            setTimeout(function () {
+            location.href='/static/lopetus.html';
+            }, 3000);
+            });
+        };  
+};
