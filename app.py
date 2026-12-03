@@ -1,14 +1,21 @@
 from flask import Flask, request, send_from_directory, Response
 import json
+from flask_cors import CORS, cross_origin
 
-
-# http://localhost:5000/etusivu/ - etusivu
+# http://localhost:5000/ - etusivu
 # http://localhost:3000/static/style.css/ etc
 
 app = Flask(__name__)
+CORS(app)
 
 inventaario = [] #luodaan invenaario
-@app.route("/etusivu/") #etusivu
+
+@app.route("/invreturn")
+def invreturn():
+    return inventaario
+    
+
+@app.route("/") #etusivu #ilmeisesti jotta projekti toimii Renderin kautta, etusivu "pitää" olla pelkkä "/". Tästä olisi voinut olla maininta materiaaleissa.
 def etusivu():
     return send_from_directory("static", "menu.html")
 
@@ -26,7 +33,8 @@ def lisaa_listaan():
 @app.route('/tyhjenna_lista')
 def tyhjenna():
     inventaario.clear()
-    
+    response = {"inventaario": inventaario}
+    return response
 
 @app.errorhandler(404)
 def page_not_found(error_code):
