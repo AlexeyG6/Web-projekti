@@ -14,7 +14,7 @@ def invreturn():
     return inventaario
     
 
-@app.route("/") #etusivu
+@app.route("/") #etusivu #ilmeisesti jotta projekti toimii Renderin kautta, etusivu "pitää" olla pelkkä "/". Tästä olisi voinut olla maininta materiaaleissa.
 def etusivu():
     return send_from_directory("static", "menu.html")
 
