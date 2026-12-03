@@ -190,7 +190,7 @@ if (Kalapussi) {
         kysymys('Aseistuneet kissat hyökkäävät, annatko niille pussin kuivattua kalaa?', '.KalapussiKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); 
         if (kyllaButton) {
-            kyllaButton.addEventListener('click', async function () {
+            kyllaButton.addEventListener('click', function () {
                 document.querySelector('.game_text').textContent = 'Kissat ovat tyytyväisiä ja antavat sinun olla';
                 
                 removekysymys('.kyllaButton');
@@ -201,9 +201,8 @@ if (Kalapussi) {
             )};
         });
         const eiButton = document.querySelector('.eiButton');
-
         if (eiButton) {
-            eiButton.addEventListener('click', async function () {
+            eiButton.addEventListener('click', function () {
             document.querySelector('.game_text').textContent = 'Söit kalat itse, nälkäiset kissat syövät sinut';
             
             removekysymys('.kyllaButton');
