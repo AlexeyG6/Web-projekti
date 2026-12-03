@@ -139,6 +139,7 @@ if (Myyjä) {
                 console.log(dt);
                 if(dt.length>=2){
                     document.querySelector('.game_text').textContent='Kaadut kahden lapion painosta, ja lyöt pääsi kiveen'
+                    
                     setTimeout(function () {
                         location.href ='/static/lopetus.html';
                     }, 3000);
