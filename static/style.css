@@ -84,7 +84,7 @@
 }
 .game_text_div{ /*Heini auttoi tehdä!!!!!*/
     position: absolute;
-    bottom: 80px;
+    bottom: 200px;
     left: 50%;
     transform: translate(-50%);
 }

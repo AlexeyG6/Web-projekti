@@ -150,8 +150,7 @@ if (Myyjä) {
                         location.href='/static/game3.html';
                     }, 3000);
                 }
-                
-        });
+            });
         }
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
@@ -169,6 +168,7 @@ if (Myyjä) {
 }
 const kuoppa = document.getElementById('game3button3');
 if(kuoppa){
+    
     const inv = fetch('http://localhost:5000/invreturn');
     const dt = inv.json();
     if(dt.length=1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
@@ -183,4 +183,4 @@ if(kuoppa){
             location.href='/static/game4.html'
         },3000);
     }
-}   
+}
