@@ -1,6 +1,6 @@
 from flask import Flask, request, send_from_directory, Response
 import json
-from flask_cors import CORS
+from flask_cors import CORS, cross_origin
 
 # http://localhost:5000/ - etusivu
 # http://localhost:3000/static/style.css/ etc
