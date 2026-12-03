@@ -14,7 +14,7 @@ def invreturn():
     return inventaario
     
 
-@app.route("/etusivu/") #etusivu
+@app.route("/") #etusivu
 def etusivu():
     return send_from_directory("static", "menu.html")
 
