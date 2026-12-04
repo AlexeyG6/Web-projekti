@@ -6,7 +6,7 @@ async function foo(){
     
     }
 
-function lopeta(syy, boxSelector) {
+function lopeta(syy, boxSelector) { /*funktio, joka luo lopetusnappulan. Nappula vaihtaa tekstin ja vie lopetus sivulle.*/
     const response = fetch('http://localhost:5000/tyhjenna_lista');
 
     document.querySelector('.game_text').textContent = syy;
@@ -19,7 +19,7 @@ function lopeta(syy, boxSelector) {
     box.appendChild(linkki);
 }
 
-function kysymys(kysymys, boxSelector) {
+function kysymys(kysymys, boxSelector) { /*funktio vaihtaa tekstin, ja lou 2 nappia, kyllä ja ei. kun nappulat on luotu muita nappuloita ei voi painaa.*/ 
     document.querySelector('.game_text').textContent = kysymys;
     box = document.querySelector(boxSelector);
     const kylla = document.createElement('a');
@@ -33,42 +33,42 @@ function kysymys(kysymys, boxSelector) {
     ei.className = 'eiButton';
     box.appendChild(ei);
 }
-function removekysymys(buttonNimi){
+function removekysymys(buttonNimi){ /*funktio poistaa kysymysnappulan*/
     document.querySelector(buttonNimi).remove();
 }
 
 
 
 
-const button = document.getElementById('gameButton1');
+const button = document.getElementById('gameButton1'); /*1 nappulan eventListener 1:llä pelisivulla, käynnistää lopetusfunktion*/
 if (button) {
     button.addEventListener('click', function () {
     lopeta('Sinut tyrmättiin ja elämäsi on ohi', '.lopetusButtonBox');
     });
 }
 
-const lopetus = document.getElementById('game2Button1');
+const lopetus = document.getElementById('game2Button1'); /*1 nappulan eventListener 2:llä pelisivulla, käynnistää lopetusfunktion*/
 if (lopetus) {
     lopetus.addEventListener('click', function () {
     lopeta('Juoksit mereen ja hukuit.', '.lopetusButtonBox2');
     });
 }
 
-const lopetus2 = document.getElementById('game3Button1');
+const lopetus2 = document.getElementById('game3Button1'); /*1 nappulan eventListener 3:llä pelisivulla, käynnistää lopetusfunktion*/
 if (lopetus2) {
     lopetus2.addEventListener('click', function () {
     lopeta('Kävellessäsi ovesta sisään, päällesi hyökkää viisi aseistautunutta kissaa!', '.lopetusButtonBox2');
     });
 }
 
-const lopetus3 = document.getElementById('game3Button2');
+const lopetus3 = document.getElementById('game3Button2'); /*2 nappulan eventListener 3:llä pelisivulla, käynnistää lopetusfunktion*/
 if (lopetus3) {
     lopetus3.addEventListener('click', function () {
     lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
     });
 }
-const lopetus4 = document.getElementById('game3Button2');
-if (lopetus3) {
+const lopetus4 = document.getElementById('game3Button2'); /*onko tämä tarkoiluksella tuplana??*/
+if (lopetus3) { /*näköjään piti olla lopetus4??*/
     lopetus3.addEventListener('click', function () {
     lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
     });
@@ -82,14 +82,14 @@ function disableClass(cls){ /* kaikki buttonit classin sisäl poistetaan */
     });
 }
 
-const Lapio = document.getElementById('gameButton2');
+const Lapio = document.getElementById('gameButton2'); /*2 nappulan eventListener 1:llä pelisivulla, käynnistää kysymysfunktion*/
 if (Lapio) {
     Lapio.addEventListener('click', function () {
         disableClass('.gameButtonBox1');
         kysymys('Baarin pitäjä tarjoaa sinulle lapion, otatko sen mukaasi?', '.LapioKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); 
         if (kyllaButton) {
-            kyllaButton.addEventListener('click', async function () {
+            kyllaButton.addEventListener('click', async function () { /*kyllä nappulan eventListener, kutsuu flask funktion, joka lisää inventaarioon lapion*/
                 const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
                 const data = await response.json(); 
                 console.log(data.inventaario);
@@ -102,9 +102,9 @@ if (Lapio) {
                 location.href='/static/game2.html';
                 }, 3000);}
             )};
-        const eiButton = document.querySelector('.eiButton');
+        const eiButton = document.querySelector('.eiButton'); 
         if (eiButton) {
-            eiButton.addEventListener('click', async function () {
+            eiButton.addEventListener('click', async function () { /*ei nappulan eventListener, vaihtaa tekstin ja vie eteenpäin*/
                 document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
                 
                 removekysymys('.kyllaButton');
