@@ -171,16 +171,17 @@ if(kuoppa){
     kuoppa.addEventListener('click', async function(){
         const inv = await fetch('http://localhost:5000/invreturn');
         const dt = await inv.json();
-        if(dt.length=1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
+        if(dt.length==1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
             document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
             setTimeout(function () {
             location.href='/static/game4.html';
             }, 3000); 
         }
         else{
-            document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta';
+            document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta, kissat syövät sinut';
             setTimeout(function (){
-                location.href='/static/game4.html'
+                fetch('http://localhost:5000/tyhjenna_lista');
+                location.href='/static/lopetus.html'
             },3000);
         }
     });
@@ -189,6 +190,7 @@ if(kuoppa){
 const Kalapussi = document.getElementById('game4Button1');
 if (Kalapussi) {
     Kalapussi.addEventListener('click', function () {
+        disableClass('.gameButtonBox4');
         kysymys('Aseistuneet kissat hyökkäävät, annatko niille pussin kuivattua kalaa?', '.KalapussiKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); 
         if (kyllaButton) {
@@ -201,7 +203,7 @@ if (Kalapussi) {
                 location.href='/static/voitto.html';
             }, 3000);}
             )};
-        });
+        
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
             eiButton.addEventListener('click', function () {
@@ -214,4 +216,5 @@ if (Kalapussi) {
             }, 3000);
             });
         };  
+    });
 };

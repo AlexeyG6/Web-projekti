@@ -214,6 +214,13 @@
 
 /*2 peliikkuna osuus loppu*/
 
+.KalapussiKysymys {
+    display: flex;
+    margin-top: 20%;
+    justify-content: center;
+    gap: 10%;
+}
+
 /*lopetusikkuna osuus*/
 .lopetus{
     background-color: rgb(0, 0, 0);
