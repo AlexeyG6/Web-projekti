@@ -168,7 +168,7 @@ if (Myyjä) {
 }
 const kuoppa = document.getElementById('game3Button3');
 if(kuoppa){
-    addEventListener('click', async function(){
+    kuoppa.addEventListener('click', async function(){
         const inv = fetch('http://localhost:5000/invreturn');
         const dt = await inv.json();
         if(dt.length===1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
