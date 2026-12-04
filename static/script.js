@@ -168,20 +168,22 @@ if (Myyjä) {
 }
 const kuoppa = document.getElementById('game3Button3');
 if(kuoppa){
-    const inv = fetch('http://localhost:5000/invreturn');
-    const dt = inv.json();
-    if(dt.length=1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
-        document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
-        setTimeout(function () {
-        location.href='/static/game4.html';
-        }, 3000); 
-    }
-    else{
-        document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta';
-        setTimeout(function (){
-            location.href='/static/game4.html'
-        },3000);
-    }
+    addEventListener('click', async function(){
+        const inv = fetch('http://localhost:5000/invreturn');
+        const dt = await inv.json();
+        if(dt.length===1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
+            document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
+            setTimeout(function () {
+            location.href='/static/game4.html';
+            }, 3000); 
+        }
+        else{
+            document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta';
+            setTimeout(function (){
+                location.href='/static/game4.html'
+            },3000);
+        }
+    });
 }   
 
 const Kalapussi = document.getElementById('game_text');
