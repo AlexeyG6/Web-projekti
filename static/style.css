@@ -124,17 +124,17 @@
     justify-content: center;
     gap: 20%;
 }
-.gameButtonBox2 #gameButton1 {
+.gameButtonBox2 #game2Button1 {
     background-image: url("kuvat/game2/JuokseMereen.png");
     background-size: cover;
     background-position: center;
 }
-.gameButtonBox2 #gameButton2 {
+.gameButtonBox2 #game2Button2 {
     background-image: url("kuvat/game2/Itä.png");
     background-size: cover;
     background-position: center;
 }
-.gameButtonBox2 #gameButton3 {
+.gameButtonBox2 #game2Button3 {
     background-image: url("kuvat/game2/Länsi.png");
     background-size: cover;
     background-position: center;
@@ -161,7 +161,8 @@
     font-size: 1.3rem;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     text-decoration: none;
-    color: black;
+    color: rgb(71, 251, 116);
+
 }
 .gameButton:hover{
     background-color: rgb(155, 228, 191);
