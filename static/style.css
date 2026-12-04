@@ -278,12 +278,12 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     color: rgb(0, 129, 0);
 }
-voititButtonBox{
-    display: flex;
-    justify-content: center;
+.eiButton:hover{
     margin-top: 10%;
 }
 .voititButton{
+    display: flex;
+    justify-self: center;
     background-color: rgb(0, 85, 0);
     text-align: center;
     width: 150px;
