@@ -186,7 +186,7 @@ if(kuoppa){
     });
 }   
 
-const Kalapussi = document.getElementById('game_text');
+const Kalapussi = document.getElementById('game4Button1');
 if (Kalapussi) {
     Kalapussi.addEventListener('click', function () {
         kysymys('Aseistuneet kissat hyökkäävät, annatko niille pussin kuivattua kalaa?', '.KalapussiKysymys');
