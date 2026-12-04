@@ -39,7 +39,7 @@
     border: 5px;
     border-radius: 10px;
 }
-.menuOhjeetIkkuna:target{  /* Voi olla, että tämä lähtee pois. Tämä osuus odottaa id selaimessa ja kun saa näyttää näitä tietoja. linkki mistä löysin:https://www.w3schools.com/cssref/sel_target.php */
+.menuOhjeetIkkuna:target{  /* Tämä osuus odottaa id selaimessa ja kun saa näyttää näitä tietoja. linkki mistä löysin:https://www.w3schools.com/cssref/sel_target.php */
     display: flex;
     justify-self: center;
     justify-content: center;

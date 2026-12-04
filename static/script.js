@@ -1,11 +1,4 @@
 
-async function foo(){
-        const greeting = await fetch('http://localhost:5000/tervehtija');
-        const text = await greeting.text();
-        do_paragraph(text)
-    
-    }
-
 function lopeta(syy, boxSelector) { /*funktio, joka luo lopetusnappulan. Nappula vaihtaa tekstin ja vie lopetus sivulle.*/
     const response = fetch('http://localhost:5000/tyhjenna_lista');
 
@@ -67,13 +60,6 @@ if (lopetus3) {
     lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
     });
 }
-const lopetus4 = document.getElementById('game3Button2'); /*onko tämä tarkoiluksella tuplana??*/
-if (lopetus3) { /*näköjään piti olla lopetus4??*/
-    lopetus3.addEventListener('click', function () {
-    lopeta('Katsoessasi ikkunasta ulos, päähäsi lentää kukkaruukku..', '.lopetusButtonBox2');
-    });
-}
-
 
 function disableClass(cls){ /* kaikki buttonit classin sisäl poistetaan */
     let napit = document.querySelectorAll(cls);
@@ -81,6 +67,28 @@ function disableClass(cls){ /* kaikki buttonit classin sisäl poistetaan */
         np.remove();
     });
 }
+
+/*
+Kysytään miksi tämä ei toimi
+
+function tyhjenna(){
+    const response = fetch('http://localhost:5000/tyhjenna_lista');
+}
+
+const voitto = document.getElementById('voitit1');
+if(voitto){
+    voitto.addEventListener('click', function(){
+        tyhjenna()
+        console.log("yritti tyhjentää")
+        });
+}
+const havio = document.getElementById('havisit1');
+if(havio){
+    havio.addEventListener('click', function() {
+        tyhjenna()
+        console.log("yritti tyhjentää")
+    });
+}*/
 
 const Lapio = document.getElementById('gameButton2'); /*2 nappulan eventListener 1:llä pelisivulla, käynnistää kysymysfunktion*/
 if (Lapio) {
@@ -100,8 +108,9 @@ if (Lapio) {
                 removekysymys('.eiButton');
                 setTimeout(function () {
                 location.href='/static/game2.html';
-                }, 3000);}
-            )};
+                }, 3000);
+            });
+        };
         const eiButton = document.querySelector('.eiButton'); 
         if (eiButton) {
             eiButton.addEventListener('click', async function () { /*ei nappulan eventListener, vaihtaa tekstin ja vie eteenpäin*/
@@ -117,14 +126,14 @@ if (Lapio) {
     });
     
 };
-const Myyjä = document.getElementById('game2Button2');
+const Myyjä = document.getElementById('game2Button2'); /*2 nappulan eventListener 2:llä pelisivulla, käynnistää kysymysfunktion*/
 if (Myyjä) {
     Myyjä.addEventListener('click', function () {
         disableClass('.gameButtonBox2');
         kysymys('Vastaasi tulee kauppias joka yrittää myydä sinulle lapiotaan. Ostatko lapion?', '.MyyjäKysymys');
-        const kyllaButton = document.querySelector('.kyllaButton'); /* en saa toimimaan flaskin kanssa. Johtuuko siitä että itse nappi luodaan vasta JS koodin jälkeen? -Arttu A*/
+        const kyllaButton = document.querySelector('.kyllaButton');
         if(kyllaButton){
-            kyllaButton.addEventListener('click', async function () {
+            kyllaButton.addEventListener('click', async function () { /*kyllä nappulan eventListener, kutsuu flask funktion, joka lisää inventaarioon lapion*/
                 const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
                 const data = await response.json(); 
                 console.log(data.inventaario);
@@ -137,7 +146,7 @@ if (Myyjä) {
                 const inv = await fetch('http://localhost:5000/invreturn');
                 const dt = await inv.json();
                 console.log(dt);
-                if(dt.length>=2){
+                if(dt.length>=2){ /*jos lapioita on 2, pelaaja häviää */
                     document.querySelector('.game_text').textContent='Kaadut kahden lapion painosta, ja lyöt pääsi kiveen'
                     const r = fetch('http://localhost:5000/tyhjenna_lista');
                     setTimeout(function () {
@@ -154,7 +163,7 @@ if (Myyjä) {
         }
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
-            eiButton.addEventListener('click', async function () {
+            eiButton.addEventListener('click', async function () { /*ei nappulan eventListener, vaihtaa tekstin ja vie eteenpäin*/
             document.querySelector('.game_text').textContent = 'Kieltäydyt, ja lähdet takaisin, ja kohti länttä.';
             
             removekysymys('.kyllaButton');
@@ -166,12 +175,12 @@ if (Myyjä) {
         };  
     });
 }
-const kuoppa = document.getElementById('game3Button3');
+const kuoppa = document.getElementById('game3Button3'); /* 3 nappulan eventListener 3:llä pelisivulla, testaa onko pelaajalla lapiota, jos ei pelaaja siirretään häviö ruutuun. jos löytyy peli jatkuu */
 if(kuoppa){
     kuoppa.addEventListener('click', async function(){
         const inv = await fetch('http://localhost:5000/invreturn');
         const dt = await inv.json();
-        if(dt.length==1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
+        if(dt.length==1){
             document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
             setTimeout(function () {
             location.href='/static/game4.html';
@@ -180,19 +189,19 @@ if(kuoppa){
         else{
             document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta, kissat syövät sinut';
             setTimeout(function (){
-                fetch('http://localhost:5000/tyhjenna_lista');
                 location.href='/static/lopetus.html'
             },3000);
         }
     });
 }   
 
-const Kalapussi = document.getElementById('game4Button1');
+const Kalapussi = document.getElementById('game4Button1'); /*nappula luo kyllä ja ei nappulat, kyllä vie voitto ruutuun ja ei häviö ruutuun */
 if (Kalapussi) {
     Kalapussi.addEventListener('click', function () {
         disableClass('.gameButtonBox4');
         kysymys('Aseistuneet kissat hyökkäävät, annatko niille pussin kuivattua kalaa?', '.KalapussiKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); 
+        const response = fetch('http://localhost:5000/tyhjenna_lista');
         if (kyllaButton) {
             kyllaButton.addEventListener('click', function () {
                 document.querySelector('.game_text').textContent = 'Kissat ovat tyytyväisiä ja antavat sinun olla';
@@ -201,8 +210,9 @@ if (Kalapussi) {
                 removekysymys('.eiButton');
                 setTimeout(function () {
                 location.href='/static/voitto.html';
-            }, 3000);}
-            )};
+                }, 3000);
+            });
+        };
         
         const eiButton = document.querySelector('.eiButton');
         if (eiButton) {
@@ -218,3 +228,4 @@ if (Kalapussi) {
         };  
     });
 };
+
