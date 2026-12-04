@@ -171,7 +171,7 @@ if(kuoppa){
     kuoppa.addEventListener('click', async function(){
         const inv = await fetch('http://localhost:5000/invreturn');
         const dt = await inv.json();
-        if(dt.length===1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
+        if(dt.length=1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
             document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
             setTimeout(function () {
             location.href='/static/game4.html';
