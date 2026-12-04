@@ -169,7 +169,7 @@ if (Myyjä) {
 const kuoppa = document.getElementById('game3Button3');
 if(kuoppa){
     kuoppa.addEventListener('click', async function(){
-        const inv = fetch('http://localhost:5000/invreturn');
+        const inv = await fetch('http://localhost:5000/invreturn');
         const dt = await inv.json();
         if(dt.length===1){  /** voidaan käyttää samaa katsomaan seuraavassa osiossa löytyykö kalapussi */
             document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
