@@ -6,7 +6,7 @@ function lopeta(syy, boxSelector) { /*funktio, joka luo lopetusnappulan. Nappula
     const box = document.querySelector(boxSelector);
     box.innerHTML = '';
     const linkki = document.createElement('a');
-    linkki.href = '/static/lopetus.html?syy=' + encodeURIComponent(syy);
+    linkki.href = '/static/lopetus.html?syy=';
     linkki.className = 'JatkaLoppuunButton';
     linkki.textContent = 'Jatka';
     box.appendChild(linkki);
