@@ -8,7 +8,7 @@ from flask_cors import CORS, cross_origin
 app = Flask(__name__)
 CORS(app)
 
-inventaario = ["a","a","a"] #luodaan invenaario
+inventaario = [] #luodaan invenaario
 
 @app.route("/invreturn")
 def invreturn():
