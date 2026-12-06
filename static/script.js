@@ -179,6 +179,7 @@ if (Myyjä) {
 const kuoppa = document.getElementById('game3Button3'); /* 3 nappulan eventListener 3:llä pelisivulla, testaa onko pelaajalla lapiota, jos ei pelaaja siirretään häviö ruutuun. jos löytyy peli jatkuu */
 if(kuoppa){
     kuoppa.addEventListener('click', async function(){
+        disableClass('.gameButtonbox3');
         const inv = await fetch('http://localhost:5000/invreturn');
         const dt = await inv.json();
         if(dt.length==1){
@@ -191,7 +192,7 @@ if(kuoppa){
             const response = fetch('http://localhost:5000/tyhjenna_lista');
             document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta, kissat syövät sinut';
             setTimeout(function (){
-                location.href='/static/lopetus.html'
+                location.href='/static/lopetus.html';
             },3000);
         }
     });
