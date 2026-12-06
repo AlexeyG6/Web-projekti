@@ -325,22 +325,29 @@
     background-position: center;
     background-repeat: no-repeat;
     background-color: burlywood;
+    min-height: 100vh;
 }
 
 .peli2 {
     background-image: url("/static/kuvat/game2/HTML2-900x900.png");
-    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+    background-color: burlywood;
+    min-height: 100vh;
 }
 
 .peli3 {
     background-image: url("/static/kuvat/game3/HTML3-900x900.png");
-    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+    background-color: burlywood;
+    min-height: 100vh;
 }
 
 .peli4 {
     background-image: url("/static/kuvat/game4/HTML4-900x900.png");
-    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+    background-color: burlywood;
+    min-height: 100vh;
 }
