@@ -163,6 +163,21 @@
     justify-content: center;
     gap: 20%;
 }
+
+.gameButtonBox4 #game4Button1 {
+    background-size: cover;
+    background-position: center;
+    background-color: rgb(78, 43, 0);
+    text-align: center;
+    width: 100px;
+    border:10px;
+    padding: 30px;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    color: rgb(246, 246, 246);
+}
 .gameButton{
     background-color: rgb(132, 197, 164);
     text-align: center;
@@ -323,7 +338,8 @@
     background-image: url("/static/kuvat/game1/HTML1-900x900.png");
     background-position: center;
     background-repeat: no-repeat;
-    background-color: burlywood;
+    background-color: rgb(111, 63, 0);
+    background-size: auto 100vh;
     min-height: 100vh;
 }
 
@@ -331,7 +347,8 @@
     background-image: url("/static/kuvat/game2/HTML2-900x900.png");
     background-position: center;
     background-repeat: no-repeat;
-    background-color: burlywood;
+    background-color: rgb(112, 63, 23);
+    background-size: auto 100vh;
     min-height: 100vh;
 }
 
@@ -339,7 +356,8 @@
     background-image: url("/static/kuvat/game3/HTML3-900x900.png");
     background-position: center;
     background-repeat: no-repeat;
-    background-color: burlywood;
+    background-color: rgb(3, 0, 30);
+    background-size: auto 100vh;
     min-height: 100vh;
 }
 
@@ -347,7 +365,8 @@
     background-image: url("/static/kuvat/game4/HTML4-900x900.png");
     background-position: center;
     background-repeat: no-repeat;
-    background-color: burlywood;
+    background-color: rgb(52, 25, 0);
+    background-size: auto 100vh;
     min-height: 100vh;
 }
 
@@ -373,7 +392,8 @@
     background-position: center;
     background-repeat: no-repeat;
     background-color: burlywood;
-    min-height: 100vh;
+    background-size: auto 105vh;
+    min-height: 80vh;
 }
 
 .hyvamieliTitle{
@@ -384,5 +404,21 @@
 }
 
 .havisitButtonBox #menu {
-    background-color:aqua;
+    background-color:rgb(0, 138, 138);
+    width: 60px;
+    padding: 40px;
+    text-align: center;
+    margin-right: 940px;
+    width: 100px;
+    border:10px;
+    padding: 50px;
+    border-radius: 6px;
+    font-size: 1.6rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+}
+
+#menu:hover{
+    background-color: rgb(0, 254, 254);
 }
