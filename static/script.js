@@ -187,6 +187,7 @@ if(kuoppa){
             }, 3000); 
         }
         else{
+            const response = fetch('http://localhost:5000/tyhjenna_lista');
             document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta, kissat syövät sinut';
             setTimeout(function (){
                 location.href='/static/lopetus.html'
