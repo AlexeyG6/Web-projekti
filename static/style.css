@@ -160,7 +160,6 @@
 }
 .gameButtonBox4{
     display: flex;
-    margin-top: 15%;
     justify-content: center;
     gap: 20%;
 }
@@ -350,4 +349,40 @@
     background-repeat: no-repeat;
     background-color: burlywood;
     min-height: 100vh;
+}
+
+.hyvamieliButton{
+    background-color: rgb(186, 155, 32);
+    text-align: center;
+    width: 150px;
+    border:10px;
+    padding: 70px;
+    margin: 0 10px;
+    border-radius: 6px;
+    font-size: 1.6rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+}
+.hyvamieliButton:hover{
+    background-color: rgb(251, 204, 18);
+}
+
+.hyvamieli {
+    background-image: url("/static/kuvat/hyvämieli/HyväMieli.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: burlywood;
+    min-height: 100vh;
+}
+
+.hyvamieliTitle{
+    text-align: center;
+    font-size: 7rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: aqua;
+}
+
+.havisitButtonBox #menu {
+    background-color:aqua;
 }
