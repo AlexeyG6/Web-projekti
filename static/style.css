@@ -145,6 +145,21 @@
     justify-content: center;
     gap: 20%;
 }
+.gameButtonBox3 #game3Button1 {
+    background-image: url("kuvat/game3/KäveletSisään.png");
+    background-size: cover;
+    background-position: center;
+}
+.gameButtonBox3 #game3Button2 {
+    background-image: url("kuvat/game3/KurkkaaIkkunasta.png");
+    background-size: cover;
+    background-position: center;
+}
+.gameButtonBox3 #game3Button3 {
+    background-image: url("kuvat/game3/KaivatKuopan.png");
+    background-size: cover;
+    background-position: center;
+}
 .gameButtonBox4{
     display: flex;
     margin-top: 15%;
@@ -305,4 +320,28 @@
 }
 .voititButton:hover{
     background-color: rgb(0, 183, 0);
+}
+
+.peli1 {
+    background-image: url("/static/kuvat/game1/HTML1-900x900.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.peli2 {
+    background-image: url("/static/kuvat/game2/HTML2-900x900.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.peli3 {
+    background-image: url("/static/kuvat/game3/HTML3-900x900.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.peli4 {
+    background-image: url("/static/kuvat/game4/HTML4-900x900.png");
+    background-size: cover;
+    background-position: center;
 }
