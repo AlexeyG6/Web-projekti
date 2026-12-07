@@ -79,6 +79,7 @@
 .peli_h1{
     justify-self: center;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: rgb(255, 255, 255);
 }
 .game_text_div{ /*Heini auttoi tehdä!!!!!*/
     position: absolute;
