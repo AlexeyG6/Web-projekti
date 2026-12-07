@@ -1,6 +1,6 @@
 
 function lopeta(syy, boxSelector) { /*funktio, joka luo lopetusnappulan. Nappula vaihtaa tekstin ja vie lopetus sivulle.*/
-    const response = fetch('http://localhost:5000/tyhjenna_lista');
+    const response = fetch('/tyhjenna_lista');
 
     document.querySelector('.game_text').textContent = syy;
     const box = document.querySelector(boxSelector);
@@ -99,7 +99,7 @@ if (Lapio) {
         if (kyllaButton) {
             kyllaButton.addEventListener('click', async function () { /*kyllä nappulan eventListener, kutsuu flask funktion, joka lisää inventaarioon lapion*/
                 const response = await fetch('/lisaa_listaan/lapio');
-                fetch('http://localhost:5000/saveinv');
+                fetch('/saveinv');
                 const data = await response.json(); 
                 console.log(data.inventaario);
                 console.log("testi");
@@ -135,7 +135,7 @@ if (Myyjä) {
         const kyllaButton = document.querySelector('.kyllaButton');
         if(kyllaButton){
             kyllaButton.addEventListener('click', async function () { /*kyllä nappulan eventListener, kutsuu flask funktion, joka lisää inventaarioon lapion*/
-                const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
+                const response = await fetch('/lisaa_listaan/lapio');
                 const data = await response.json(); 
                 console.log(data.inventaario);
                 console.log("testi");
@@ -144,12 +144,12 @@ if (Myyjä) {
                 removekysymys('.kyllaButton');
                 removekysymys('.eiButton');
                 
-                const inv = await fetch('http://localhost:5000/invreturn');
+                const inv = await fetch('/invreturn');
                 const dt = await inv.json();
                 console.log(dt);
                 if(dt.length>=2){ /*jos lapioita on 2, pelaaja häviää */
                     document.querySelector('.game_text').textContent='Kaadut kahden lapion painosta, ja lyöt pääsi kiveen'
-                    const r = fetch('http://localhost:5000/tyhjenna_lista');
+                    const r = fetch('/tyhjenna_lista');
                     setTimeout(function () {
                         location.href ='/static/lopetus.html';
                     }, 3000);
@@ -180,7 +180,7 @@ const kuoppa = document.getElementById('game3Button3'); /* 3 nappulan eventListe
 if(kuoppa){
     kuoppa.addEventListener('click', async function(){
         disableClass('.gameButtonbox3');
-        const inv = await fetch('http://localhost:5000/invreturn');
+        const inv = await fetch('/invreturn');
         const dt = await inv.json();
         if(dt.length==1){
             document.querySelector('.game_text').textContent = 'Kaivat lapiolla maata. Löysit pussin kuivattua kalaa';
@@ -189,7 +189,7 @@ if(kuoppa){
             }, 3000); 
         }
         else{
-            const response = fetch('http://localhost:5000/tyhjenna_lista');
+            const response = fetch('/tyhjenna_lista');
             document.querySelector('.game_text').textContent = 'Yrität kaivaa maata käsilläsi tuloksetta, kissat syövät sinut';
             setTimeout(function (){
                 location.href='/static/lopetus.html';
@@ -204,7 +204,7 @@ if (Kalapussi) {
         disableClass('.gameButtonBox4');
         kysymys('Aseistuneet kissat hyökkäävät, annatko niille pussin kuivattua kalaa?', '.KalapussiKysymys');
         const kyllaButton = document.querySelector('.kyllaButton'); 
-        const response = fetch('http://localhost:5000/tyhjenna_lista');
+        const response = fetch('/tyhjenna_lista');
         if (kyllaButton) {
             kyllaButton.addEventListener('click', function () {
                 document.querySelector('.game_text').textContent = 'Kissat ovat tyytyväisiä ja antavat sinun olla';
