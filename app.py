@@ -2,7 +2,7 @@ from flask import Flask, send_from_directory, Response
 import json
 from flask_cors import CORS
 import os
-
+# https://web-projekti-y67i.onrender.com
 # http://localhost:5000/ - etusivu
 # http://localhost:3000/static/style.css/ etc
 
