@@ -98,7 +98,7 @@ if (Lapio) {
         const kyllaButton = document.querySelector('.kyllaButton'); 
         if (kyllaButton) {
             kyllaButton.addEventListener('click', async function () { /*kyllä nappulan eventListener, kutsuu flask funktion, joka lisää inventaarioon lapion*/
-                const response = await fetch('http://localhost:5000/lisaa_listaan/lapio');
+                const response = await fetch('/lisaa_listaan/lapio');
                 fetch('http://localhost:5000/saveinv');
                 const data = await response.json(); 
                 console.log(data.inventaario);
